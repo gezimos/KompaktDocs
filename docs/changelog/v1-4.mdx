@@ -16,24 +16,35 @@ number, for example "1.4 #12".
 
 Changed since build 493. Each one is described in full under its number below.
 
-- Finer brightness control at the dim end (#15).
-- Auto brightness waits 2 seconds before it changes the light (#17).
-- Per-app e-ink modes has **Master** and **Custom** tabs (#20).
+- Android security patch of December 2026 (#56).
+- With a VPN or a certificate installed, the lock screen no longer restarts in
+  a loop when an accessibility app is on (#54).
+- **Polaroid**, a new dynamic sleep screen (#9).
+- No grey dots over white after sunset (#22).
+- Your e-ink settings apply from the restart, not from the first unlock (#21).
+- A notification no longer sticks over the screen when you pull the shade as
+  it pops up (#53).
+- The Kompakt app has a row on the Settings home page, and stays upright
+  (#42, #55).
+- **Switch SIM 2 mode** opens as a dialog over Settings (#43).
+- Finer brightness control at the dim end (#16).
+- Auto brightness waits 2 seconds before it changes the light (#18).
+- Per-app e-ink modes has **Master** and **Custom** tabs (#23).
 - In the Fast modes, two things changing at once update together, and moving
-  objects no longer tear (#21, #22).
+  objects no longer tear (#24, #25).
 - Quick Settings opens faster, and its edit mode and tile details open at once
-  (#33, #23).
+  (#36, #26).
 - Screenshots, the fingerprint prompt and Recents cards are no longer dimmed or
-  greyed (#24, #25, #26).
-- Apps under the frame rate cap wake up less often (#34).
+  greyed (#27, #28, #29).
+- Apps under the frame rate cap wake up less often (#37).
 - The incoming call screen is no longer black, and a call or alarm replaces
   the lock screen at once (#5, #6).
-- Kompakt AOD keeps the time after a restart, before you first unlock (#10).
+- Kompakt AOD keeps the time after a restart, before you first unlock (#11).
 - KOReader: the page-turn switch is always shown, and the book's cover can show
-  when you lock (#12, #13).
-- A cleaner search bar in Settings (#36).
+  when you lock (#13, #14).
+- A cleaner search bar in Settings (#39).
 - The Internet and Bluetooth panels' buttons are always on screen, and
-  **Security & privacy** is in black and white (#37, #38).
+  **Security & privacy** is in black and white (#40, #41).
 
 ## Calls and network
 
@@ -50,79 +61,94 @@ Changed since build 493. Each one is described in full under its number below.
    **Sleep screen**.
 8. Dynamic sleep screens: Kompakt AOD (clock, weather, events, notifications),
    Android AOD, a carousel of your pictures, or your book's cover.
-9. A sleep screen API: you can make your own sleep screen app. See the
-   [API](https://github.com/gezimos/KompaktOS/blob/v1.4/vendor/kompakt/README.md#sleep-screen-sleepimagekt-sleepscreenproviderkt).
-10. Kompakt AOD keeps the time after a restart, before you first unlock. The
+9. **Polaroid**, a new dynamic sleep screen: one of your pictures in a white
+   frame, with the date, battery, clock, next event and newest notification.
+   Idea by eckelhesten.
+10. A sleep screen API: you can make your own sleep screen app. See the
+    [API](https://github.com/gezimos/KompaktOS/blob/v1.4/vendor/kompakt/README.md#sleep-screen-sleepimagekt-sleepscreenproviderkt).
+11. Kompakt AOD keeps the time after a restart, before you first unlock. The
     weather and events show the last ones it read.
 
 ## Reading
 
-11. **E-reader mode**: lock the phone while reading and the page stays on the
+12. **E-reader mode**: lock the phone while reading and the page stays on the
     screen.
-12. With the [Kompakt build of KOReader](https://github.com/gezimos/KompaktKoreader/releases),
+13. With the [Kompakt build of KOReader](https://github.com/gezimos/KompaktKoreader/releases),
     the volume keys turn pages while the phone is locked. It installs next to
     KOReader and keeps your books and settings. It comes with
     [Simple UI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) by
     Doctor Hetfield, and its larger type began with
     [wanderwildwood's KOReader for the Kompakt](https://github.com/wanderwildwood/koreader-kompakt).
-13. KOReader can show the book's cover when you lock instead.
-14. A **Books** folder on the phone and memory card.
+14. KOReader can show the book's cover when you lock instead.
+15. A **Books** folder on the phone and memory card.
 
 ## Front light
 
-15. Finer brightness control at the dim end: every step of the slider changes
+16. Finer brightness control at the dim end: every step of the slider changes
     the light, and the dim levels get more room on the slider.
-16. The auto brightness curve can be edited: Kompakt app → Display → **Auto
+17. The auto brightness curve can be edited: Kompakt app → Display → **Auto
     brightness curve**.
-17. Auto brightness waits 2 seconds before it changes the light, brighter or
+18. Auto brightness waits 2 seconds before it changes the light, brighter or
     darker.
 
 ## E-ink
 
-18. **Force black & white** per app, for apps with faint grey text like Signal
+19. **Force black & white** per app, for apps with faint grey text like Signal
     or WhatsApp.
-19. No black flash when the screen turns off.
-20. Per-app e-ink modes has two tabs: **Master** for the apps on the master mode, **Custom** for the apps you set up.
-21. In the Fast modes, two things changing at once update together, about twice
+20. No black flash when the screen turns off.
+21. Your e-ink settings apply from the restart, not from the first unlock.
+22. No grey dots over white after sunset: LiveDisplay is off and no longer
+    listed in Settings → Display.
+23. Per-app e-ink modes has two tabs: **Master** for the apps on the master mode, **Custom** for the apps you set up.
+24. In the Fast modes, two things changing at once update together, about twice
     as often.
-22. No torn frames in the Fast modes: a moving object no longer shows its top
+25. No torn frames in the Fast modes: a moving object no longer shows its top
     from one frame and its bottom from the next.
-23. Quick Settings edit mode and tile details open at once, with no fade.
-24. Screenshots are no longer dimmed or faded.
-25. The fingerprint prompt no longer greys the app behind it.
-26. A Recents card no longer turns grey while its menu is open.
+26. Quick Settings edit mode and tile details open at once, with no fade.
+27. Screenshots are no longer dimmed or faded.
+28. The fingerprint prompt no longer greys the app behind it.
+29. A Recents card no longer turns grey while its menu is open.
 
 ## Speed
 
-27. **SpeedGuard** closes apps left open while the phone sleeps, like DuraSpeed
+30. **SpeedGuard** closes apps left open while the phone sleeps, like DuraSpeed
     on MuditaOS.
-28. Better memory handling: fewer stalls and fewer apps closed.
-29. Google Maps no longer slows the phone by restarting Android Auto in a loop.
-30. Settings opens quickly after the phone has been idle.
-31. The app splash screen is back, with a smaller icon.
-32. The Kompakt app's app lists open faster. By Jackson Goode.
-33. Quick Settings opens faster.
-34. Apps under the frame rate cap wake up less often. By Jackson Goode.
+31. Better memory handling: fewer stalls and fewer apps closed.
+32. Google Maps no longer slows the phone by restarting Android Auto in a loop.
+33. Settings opens quickly after the phone has been idle.
+34. The app splash screen is back, with a smaller icon.
+35. The Kompakt app's app lists open faster. By Jackson Goode.
+36. Quick Settings opens faster.
+37. Apps under the frame rate cap wake up less often. By Jackson Goode.
 
 ## Camera
 
-35. A revamped camera app, easier to use, with its settings easier to reach.
+38. A revamped camera app, easier to use, with its settings easier to reach.
 
 ## Settings
 
-36. A cleaner search bar in Settings, with a visible cursor.
-37. The Internet and Bluetooth panels' buttons are always on screen.
-38. **Security & privacy** is in black and white.
+39. A cleaner search bar in Settings, with a visible cursor.
+40. The Internet and Bluetooth panels' buttons are always on screen.
+41. **Security & privacy** is in black and white.
+42. The Kompakt app has a row on the Settings home page.
+43. **Switch SIM 2 mode** opens as a dialog over Settings, with no blank page
+    behind it.
 
 ## Also fixed
 
-39. A broken fingerprint sensor no longer restarts or slows the phone.
-40. The eSIM manager and the Kompakt app no longer freeze.
-41. The Phh settings app no longer crashes with some Bluetooth devices.
-42. Restoring a backup no longer makes every Quick Settings tile large.
-43. Less battery used by Wi-Fi logging.
-44. The lock screen is no longer white in dark mode after updating from an old
+44. A broken fingerprint sensor no longer restarts or slows the phone.
+45. The eSIM manager and the Kompakt app no longer freeze.
+46. The Phh settings app no longer crashes with some Bluetooth devices.
+47. Restoring a backup no longer makes every Quick Settings tile large.
+48. Less battery used by Wi-Fi logging.
+49. The lock screen is no longer white in dark mode after updating from an old
     build.
-45. MuditaOS apps you install yourself no longer crash.
-46. Katapult and inkOS get their permissions without a trip to Settings.
-47. Setup screen titles fit the screen.
+50. MuditaOS apps you install yourself no longer crash.
+51. Katapult and inkOS get their permissions without a trip to Settings.
+52. Setup screen titles fit the screen.
+53. A notification no longer sticks over the screen when you pull the shade
+    as it pops up.
+54. With a VPN or a certificate installed, the lock screen no longer restarts
+    in a loop when an accessibility app (inkOS, Katapult) is on.
+55. The Kompakt app stays upright with auto-rotate on.
+56. Android security patch of December 2026.
