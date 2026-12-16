@@ -37,6 +37,7 @@ const sidebars: SidebarsConfig = {
         'features/sleep-screen',
         'features/aod',
         'features/battery',
+        'features/speedguard',
         'features/backup',
         'features/hardware/offline-switch',
         'features/hardware/notification-light',

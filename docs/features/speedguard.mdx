@@ -1,0 +1,126 @@
+---
+title: SpeedGuard
+---
+
+# SpeedGuard
+
+**New in KompaktOS 1.4.** Not in 1.3 and earlier.
+
+SpeedGuard keeps the phone quick by closing apps you left open while the phone
+sleeps. It replaces DuraSpeed, which does the same job on MuditaOS.
+
+Kompakt app → **Settings → SpeedGuard**.
+
+## Why it exists
+
+The Kompakt has 3 GB of memory. Android 16 is made for phones with far more.
+
+- **Android keeps every app you leave in memory.** Free memory counts as
+  wasted memory, so apps you stopped using stay loaded until memory is full.
+- **On a big phone this makes switching back fast.** On the Kompakt, memory
+  fills up after a handful of apps.
+- **When it is full, Android has to close apps at the worst moment:** while
+  you open the next one. That is when the phone stalls: a slow app start, a
+  keyboard that lags, a screen that takes a while to come back.
+- **Android's settings for small phones are in a separate edition (Android
+  Go), not in the Android KompaktOS is built on.**
+- **The newest Android pauses apps in the background (the app freezer). The
+  Kompakt's kernel is too old for it**, so a background app here can keep
+  running and using memory.
+
+MuditaOS handles this with DuraSpeed, a MediaTek tool that closes background
+apps while the phone sleeps. SpeedGuard does the same job for KompaktOS. It
+cleans up while you are not using the phone, so the memory is free when you
+pick it up again.
+
+## Rules
+
+| Switch | Default | What it does |
+| --- | --- | --- |
+| **Close apps during sleep** | On | 5 minutes after the screen turns off, apps still open in the background are closed |
+| **Keep closed apps closed** | Off | A closed app also cannot start again in the background until you open it |
+
+Under the switches, **Last clean** shows when the last clean ran, how many apps
+it closed and how much memory it freed.
+
+### Close apps during sleep
+
+- It waits 5 minutes after the screen goes off. Waking the phone before then
+  cancels it.
+- It closes apps with an icon, built-in ones too: Camera, Gallery, Files,
+  FM Radio, Calendar, Browser, Play Store. Core Android is never touched.
+- Closing an app is what Android does on its own when memory runs out, only
+  done early.
+- Closed apps stay in Recents and open where you left them, starting a little
+  slower.
+- Their alarms, notifications and push messages are not affected.
+
+### Keep closed apps closed
+
+This is how MuditaOS behaves. Leave it off unless you want the most battery and
+memory.
+
+- Apps you installed that SpeedGuard closes, or that Android closes for lack of
+  memory, may not start again in the background until you open them.
+- **Still work:** push messages (WhatsApp, Signal, mail with push) and alarms
+  set in a clock app.
+- **Do not run until you open the app:** its timers, reminders and background
+  checks, such as mail that checks every 15 minutes.
+- While an app is held closed, Android's Settings shows its battery use as
+  **Restricted**.
+- Opening the app releases it. Turning the switch off releases every app.
+- An app you set to Restricted in Settings yourself stays restricted.
+  SpeedGuard never releases it.
+
+## Never closed
+
+SpeedGuard never closes:
+
+- the phone, messages, contacts and alarm clock apps
+- core Android (Play services, Settings, AudioFX, anything without an icon), and the
+  apps that come with KompaktOS
+- the app in front when the phone locked, and the two apps you used before it
+- an app that is visible, playing sound, recording or showing a notification
+  for ongoing work (a download, navigation, a call)
+- a media player, playing or paused
+- the keyboard, home screen and assistant apps
+- the wallpaper app and the password manager (autofill)
+- apps with a widget on the home screen
+- watch apps, and apps with notification access, accessibility or device admin
+- the app behind the [sleep screen](sleep-screen)
+- apps set to **Unrestricted** battery in Android's Settings → Apps → *app* →
+  Battery
+- the apps you check under **Never close**
+
+## Never close
+
+The **Never close** tab lists every app with an icon. Check an app to keep it
+open while the phone sleeps, and to keep it from being held closed.
+
+The apps that are always kept come first and show the reason, for example
+**Always: phone app**, **Always: alarm clock** or **Always: part of Android**.
+
+Check an app here when:
+
+- it should keep running while the phone sleeps (a step counter, a timer app,
+  a chat app without push)
+- you open it often and do not want it to start cold
+
+## Closed
+
+With **Keep closed apps closed** on, the **Closed** tab lists the apps held
+closed, with when and why:
+
+- **phone asleep**: closed by SpeedGuard
+- **memory**: closed by Android because memory ran out
+
+Tap an app, then **Release**, to let it run in the background again without
+opening it.
+
+## If an app misbehaves
+
+| Symptom | Fix |
+| --- | --- |
+| A reminder or timer from an app does not go off | Turn off **Keep closed apps closed**, or check the app under **Never close** |
+| An app always starts from the beginning | Check it under **Never close** |
+| A chat app delivers messages late | Check it under **Never close**, or set its battery to **Unrestricted** |
