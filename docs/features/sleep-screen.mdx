@@ -1,27 +1,167 @@
 ---
-title: Sleep screen
+title: AOD / Sleep screen
 ---
 
 import Screenshot, {ScreenshotRow} from '@site/src/components/Screenshot';
 
 
-# Sleep screen
+# AOD / Sleep screen
 
-The picture the screen keeps while the phone sleeps can be your own.
+The sleep screen is what the phone keeps on the screen while it sleeps:
 
-1. Kompakt app → Display → **Sleep screen picture** → **Choose picture**.
-2. Pick **Fit** to show all of it on white, or **Fill** to fill the screen and
-   crop the edges.
-3. Lock the phone to see it.
+- **Static**: one picture that never changes.
+- **Dynamic**: a sleep screen that updates, such as the always-on display (AOD)
+  with the clock and your notifications.
 
-- It stays after a restart.
-- **Default** puts the built-in picture back.
-- It shows only while the [always-on display](aod) is off. With it on, the
-  phone goes straight to the always-on display, which uses the lock screen
-  wallpaper.
+**New in KompaktOS 1.4:** the **Sleep screen** app, and the always-on display
+is one of its dynamic sleep screens. In 1.3 the sleep screen was one picture,
+and the always-on display was separate.
+
+Kompakt app → Display → **Sleep screen**. The app has four tabs:
+
+| Tab | What is there |
+| --- | --- |
+| **Static** | One picture that never changes |
+| **Dynamic** | A sleep screen that updates: a clock, your events, notifications, pictures |
+| **E-reader** | The page you are reading stays when you lock |
+| **Settings** | The dynamic sleep screen's switch and schedule, and the e-ink mode |
+
+Each section has an **(i)** that explains it.
+
+## Turning the AOD on or off
+
+- The **Always on display** tile in Quick Settings, or Sleep screen →
+  **Settings** → **Dynamic sleep screen**. Both are the same switch.
+- On, the phone shows the dynamic sleep screen you picked.
+- Off, it shows the Static picture.
+- A schedule or battery saver can also keep it off: see [Settings](#settings).
+
+<Screenshot src="/img/screens/aod-qs-tile.png" caption="The always-on display tile (circled), on." />
+
+## Static
+
+- One picture, which uses the least battery because it never changes.
+- It shows whenever the dynamic sleep screen is off.
+
+1. **Choose picture**.
+2. **Picture size**: **Fit** shows all of it on white, **Fill** fills the
+   screen and crops the edges.
+3. **Default picture** puts the phone's own back.
 
 <ScreenshotRow>
-  <Screenshot src="/img/screens/kompakt-sleep-screen.png" caption="Display → Sleep screen picture: Fit, Fill, Choose picture and Default." />
+  <Screenshot src="/img/screens/sleep-static.png" caption="Static: Choose picture, Picture size and Default picture." />
   <Screenshot src="/img/screens/sleep-builtin.jpg" caption="The built-in sleep screen." />
   <Screenshot src="/img/screens/sleep-custom-screen.jpg" caption="A picture of your own on the sleep screen." />
 </ScreenshotRow>
+
+## Dynamic
+
+A sleep screen that updates while the phone sleeps. Pick one under **Screen**:
+
+- **Android AOD**: Android's always-on display: see [Android AOD](#android-aod).
+- **Kompakt AOD**: the clock, weather, your next events and the newest
+  notifications.
+- **Polaroid**: one of your pictures in a white frame, with the date, battery,
+  clock, next event and newest notification.
+- **Carousel**: your pictures, one after another.
+
+The tabs at the top:
+
+- **Screen**: pick the sleep screen.
+- **Prefs**: its options, such as **Update interval**, the picture, and what
+  it shows.
+- **Preview**: how it looks now.
+
+<ScreenshotRow>
+  <Screenshot src="/img/screens/sleep-dynamic.png" caption="Dynamic → Screen: Android AOD, Kompakt AOD, Polaroid and Carousel." />
+  <Screenshot src="/img/screens/sleep-polaroid-prefs.png" caption="Dynamic → Prefs, for Polaroid." />
+  <Screenshot src="/img/screens/sleep-preview.png" caption="Dynamic → Preview." />
+</ScreenshotRow>
+
+<ScreenshotRow>
+  <Screenshot src="/img/screens/sleep-kompakt-aod.png" caption="Kompakt AOD on the phone: clock, weather, events and notifications." />
+  <Screenshot src="/img/screens/sleep-polaroid.png" caption="Polaroid on the phone." />
+</ScreenshotRow>
+
+### Android AOD
+
+<ScreenshotRow>
+  <Screenshot src="/img/screens/aod.png" caption="Android AOD: clock, a notification icon, charging state." />
+  <Screenshot src="/img/screens/lockscreen.png" caption="The lock screen, once woken." />
+</ScreenshotRow>
+
+- Shows the clock, notification icons and the battery level.
+- A few notification icons show; the rest collapse into one dot.
+- Waking the phone shows the lock screen with the notifications in full.
+- It shares the lock screen wallpaper. Change it in Settings → **Wallpaper &
+  style**, on the lock screen preview.
+- Prefs → **Wallpaper** shows the wallpaper behind the clock, or not.
+
+### Update interval
+
+Dynamic → **Prefs** → **Update interval**: how often the clock updates.
+
+- **Auto** (the default): the clock every minute, notifications at once.
+- **1, 5, 10 or 60 min**: the clock and notifications update together at that
+  interval. At 5 min the clock shows 6:05, then 6:10.
+- Fewer updates, more battery.
+- For **Carousel** it is when the next picture comes.
+
+### Calendar
+
+Kompakt AOD and Polaroid show your next events. Prefs → **Calendar**:
+
+- **Show events**: on or off.
+- **Calendars**: which calendars the events come from.
+- **All-day events**: **Show**, **Hide**, or **Free days only**, when nothing
+  else is left that day.
+- **Hide titles**: shows **Busy** instead of each event's name.
+- Events you declined never show.
+
+<Screenshot src="/img/screens/sleep-calendar.png" caption="Prefs → Calendar." />
+
+### Battery
+
+- The phone wakes only to update the sleep screen, for about 2 seconds, then
+  goes back to deep sleep (doze).
+- The e-ink screen keeps the picture without power while the phone sleeps.
+- So a dynamic sleep screen uses far less battery than a screensaver, which
+  keeps the phone awake the whole time.
+- Fewer updates use less still: see [Update interval](#update-interval).
+
+## E-reader
+
+Lock the phone while reading, and the page you are on stays on the screen
+until the phone wakes.
+
+- **Apps**: check the apps you read in. Locked in any other app, the sleep
+  screen is as usual.
+- **Prefs** → **When locked, show**: **The page**, or the book's cover in
+  KOReader.
+  - For the cover, turn on KOReader's Menu → **Cover image** → **Save cover
+    image**. KOReader saves the cover when a book opens.
+- **Prefs** → **Volume keys turn pages**: in KOReader, the volume keys turn the
+  page while the phone is locked.
+  - This needs the
+    [Kompakt build of KOReader](https://github.com/gezimos/KompaktKoreader/releases).
+
+<ScreenshotRow>
+  <Screenshot src="/img/screens/sleep-ereader.png" caption="E-reader → Apps: the apps you read in." />
+  <Screenshot src="/img/screens/sleep-ereader-prefs.png" caption="E-reader → Prefs: the page or the cover, and Volume keys turn pages." />
+</ScreenshotRow>
+
+## Settings
+
+- **Dynamic sleep screen**: the same switch as the AOD tile in Quick Settings.
+  On shows the dynamic sleep screen you picked, off shows the Static picture.
+- **Schedule** opens Modes. A mode with **Keep the screen dark** turns the
+  dynamic sleep screen off while it is on, so you can have it only at night,
+  or only during the day.
+- Battery saver also turns it off, until it ends.
+- **E-ink mode**, for every sleep screen:
+  - **Fast**: black and white, with dots for the greys. Leaves no ghosting
+    after you unlock.
+  - **Quality**: all 16 greys, so photos look smoother. The greys can ghost
+    faintly into the first screen after you unlock.
+
+<Screenshot src="/img/screens/sleep-settings.png" caption="Settings: Dynamic sleep screen, Schedule and E-ink mode." />

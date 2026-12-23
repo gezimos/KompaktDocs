@@ -1,0 +1,52 @@
+---
+title: Front light
+---
+
+import Screenshot, {ScreenshotRow} from '@site/src/components/Screenshot';
+
+
+# Front light
+
+## Setting the light
+
+Pull down Quick Settings:
+
+- **The brightness slider** at the top sets the front light. Drag it right for
+  more light, left for less.
+- **The A button** beside it turns auto brightness on or off.
+- With auto brightness on, the slider also teaches it the light you like: see
+  [Auto brightness curve](#auto-brightness-curve).
+
+<Screenshot src="/img/screens/qs-kompakt-control.png" caption="Quick Settings: the brightness slider at the top, the auto brightness button beside it." />
+
+**Changed in KompaktOS 1.4:**
+
+- Every step of the slider changes the light, and the dim levels get more room
+  on the slider.
+- Auto brightness waits 2 seconds before it changes the light, brighter or
+  darker.
+
+## Auto brightness curve
+
+Kompakt app → Display → **Auto brightness curve**.
+
+The front light learns from the brightness slider:
+
+1. Turn on auto brightness.
+2. Move the slider to the light you want.
+3. From then on, in that much light, the front light comes up at that level by
+   itself.
+
+- Between the lights it has learned, it slides from one to the next.
+- The last choice for a light wins.
+
+The page lists what it has learned:
+
+- Each row is a light, in lux, and the front light's level for it, from 1 to
+  255, or **Off**.
+- **Now** shows the light around you and the level it gives.
+- Tap a row and drag to change its level. **Off** is the left end.
+- The **(i)** shows the curve as a graph. **Reset to default** there forgets
+  everything it learned.
+
+<Screenshot src="/img/screens/light-curve.png" caption="Display → Auto brightness curve: each light with the level it gets." />

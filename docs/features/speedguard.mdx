@@ -2,6 +2,8 @@
 title: SpeedGuard
 ---
 
+import Screenshot, {ScreenshotRow} from '@site/src/components/Screenshot';
+
 # SpeedGuard
 
 **New in KompaktOS 1.4.** Not in 1.3 and earlier.
@@ -9,7 +11,8 @@ title: SpeedGuard
 SpeedGuard keeps the phone quick by closing apps you left open while the phone
 sleeps. It replaces DuraSpeed, which does the same job on MuditaOS.
 
-Kompakt app → **Settings → SpeedGuard**.
+Kompakt app → **SpeedGuard** tab. It has three tabs at the top: **Rules**,
+**Never close** and **Closed**.
 
 ## Why it exists
 
@@ -40,8 +43,14 @@ pick it up again.
 | **Close apps during sleep** | On | 5 minutes after the screen turns off, apps still open in the background are closed |
 | **Keep closed apps closed** | Off | A closed app also cannot start again in the background until you open it |
 
-Under the switches, **Last clean** shows when the last clean ran, how many apps
-it closed and how much memory it freed.
+Under the switches, **Memory** shows:
+
+- **Last clean**: when the last clean ran, how many apps it closed and how
+  much memory it freed.
+- **In use**: the memory Android and the open apps use.
+- **Available**: the memory that is free, or can be freed at once.
+
+<Screenshot src="/img/screens/speedguard-rules.png" caption="SpeedGuard → Rules: the two switches, then Memory." />
 
 ### Close apps during sleep
 
@@ -106,6 +115,8 @@ Check an app here when:
   a chat app without push)
 - you open it often and do not want it to start cold
 
+<Screenshot src="/img/screens/speedguard-never.png" caption="Never close: the apps always kept come first, with the reason." />
+
 ## Closed
 
 With **Keep closed apps closed** on, the **Closed** tab lists the apps held
@@ -116,6 +127,8 @@ closed, with when and why:
 
 Tap an app, then **Release**, to let it run in the background again without
 opening it.
+
+<Screenshot src="/img/screens/speedguard-closed.png" caption="Closed: empty while no app is held closed." />
 
 ## If an app misbehaves
 

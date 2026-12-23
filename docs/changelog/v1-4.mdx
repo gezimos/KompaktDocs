@@ -1,221 +1,183 @@
 ---
-title: KompaktOS 1.4 beta
-sidebar_label: '1.4 beta'
-unlisted: true
+title: KompaktOS 1.4
+sidebar_label: '1.4'
 slug: /changelog/1.4
 ---
 
-# KompaktOS 1.4 beta
+# KompaktOS 1.4
 
-Not released yet. Everything that changes when you update from 1.3.
+24 December 2026. Everything that changes when you update from 1.3.
 
 Each change has a number. If you have a question about one, mention its
 number, for example "1.4 #12".
 
-## New in beta 2 & 3
+## Security and install
 
-Changed since beta 1, released on 16 December. Each one is described in full
-under its number below.
+1. Android security update of 1 December 2026 (1.3 had 1 October 2026).
+2. Phones that came with MuditaOS 2.0.0 can install KompaktOS. See
+   [Requirements](/prepare/requirements).
 
-- **Kompakt Switcher**: the Recents key opens your open apps (#37).
-- **Holding Recents** opens the notification shade, quick settings or the
-  e-ink controls (#38).
-- **Kompakt Control**, a Quick Settings button for the e-ink controls of the
-  app you are in (#29).
-- Stronger vibration for fingerprint unlock and rejection (#53).
-- Kompakt AOD and Polaroid have a **Calendar** sheet: pick the calendars, and
-  hide all-day events or event titles (#9).
-- Quick pulldown set to **Left** opens Quick Settings from the left (#52).
-- Display vsync fixed, so the processor is less busy while the screen is on
-  (#67).
+## Recents
 
-## New in beta 1
+3. **[Kompakt Switcher](/features/recents#kompakt-switcher)**: the Recents key
+   opens your open apps, with far less memory than Android's Recents. Kompakt
+   app → Settings → **Recents key** brings Android's back.
+4. **[Holding Recents](/features/recents#holding-recents)** opens quick
+   settings. Kompakt app → Settings → **Recents key** picks what holding it
+   opens: quick settings, notifications or
+   [Kompakt Control](/features/eink#kompakt-control), and **Swap tap and hold**
+   puts that on a tap and Recents on a hold. Holding it again closes the shade.
+   A [fingerprint gesture](/features/hardware/fingerprint#fingerprint-gestures)
+   can open Kompakt Control too.
+5. A Recents card no longer turns grey while its menu is open.
 
-Changed since build 493.
+## AOD / Sleep screen
 
-- **You can turn off the speaker hiss** (#7).
-- Refresh on unlock now has only two choices, as AOD is part of the sleep
-  screen, and the manual refresh cleans the whole screen (#22, #23).
-- Settings search no longer finds LiveDisplay, and Extra dim can no longer
-  stay on (#26, #27).
-- Fewer needless errors and readings in the logs (#66).
-- Android security patch of December 2026 (#68).
-- With a VPN or a certificate installed, the lock screen no longer restarts in
-  a loop when an accessibility app is on (#64).
-- **Polaroid**, a new dynamic sleep screen (#10).
-- Your e-ink settings apply from the restart, and the sleep screen, the lock
-  screen and the PIN pad always run the stock speed (#24).
-- Fast speeds 5 and 6 stay clean on a cold screen (#25).
-- A notification no longer sticks over the screen when you pull the shade as
-  it pops up (#63).
-- The Kompakt app has a row on the Settings home page, and stays upright
-  (#50, #65).
-- **Switch SIM 2 mode** opens as a dialog over Settings (#51).
-- Finer brightness control at the dim end (#17).
-- Auto brightness waits 2 seconds before it changes the light (#19).
-- Per-app e-ink modes has **Master** and **Custom** tabs (#28).
-- In the Fast modes, two things changing at once update together, and moving
-  objects no longer tear (#30, #31).
-- Quick Settings opens faster, and its edit mode and tile details open at once
-  (#44, #32).
-- Screenshots, the fingerprint prompt and Recents cards are no longer dimmed or
-  greyed (#33, #34, #35).
-- Apps under the frame rate cap wake up less often (#45).
-- The incoming call screen is no longer black, and a call or alarm replaces
-  the lock screen at once (#5, #6).
-- Kompakt AOD keeps the time after a restart, before you first unlock (#12).
-- KOReader: the page-turn switch is always shown, and the book's cover can show
-  when you lock (#14, #15).
-- A cleaner search bar in Settings (#47).
-- The Internet and Bluetooth panels' buttons are always on screen, and
-  **Security & privacy** is in black and white (#48, #49).
-
-## Calls and network
-
-1. Calls over 4G work again for phones that had installed Floss IMS by mistake.
-2. The SIM connects before you unlock, so signal shows on the lock screen.
-3. Switching Offline+ off at the lock screen brings the signal back at once.
-4. Less battery used while there is no signal, at boot or with Offline+ on.
-5. The incoming call screen is no longer black.
-6. A call or alarm replaces the lock screen at once.
-
-## Sound
-
-7. **No speaker hiss**: turn off **Volume booster** in Kompakt app →
-   Settings. Volume booster is on by default: it keeps the speaker as loud as
-   in 1.3, with a faint hiss while a sound plays. Off, the speaker is quieter
-   and has no hiss.
-
-## Sleep screen
-
-8. A new **Kompakt Sleep** app for the sleep screen: Kompakt app → Display →
+6. A new **Kompakt Sleep** app for the
+   [AOD / sleep screen](/features/sleep-screen): Kompakt app → Display →
    **Sleep screen**.
-9. Dynamic sleep screens: Kompakt AOD (clock, weather, events, notifications),
-   Android AOD, a carousel of your pictures, or your book's cover. Kompakt AOD
-   and Polaroid have a **Calendar** sheet: pick the calendars, hide all-day
-   events or show them only on free days, and hide event titles. Declined
-   events never show.
-10. **Polaroid**, a new dynamic sleep screen: one of your pictures in a white
-    frame, with the date, battery, clock, next event and newest notification.
-    Idea by eckelhesten.
+7. [Dynamic sleep screens](/features/sleep-screen#dynamic): Kompakt AOD (clock,
+   weather, events, notifications), Android AOD, a carousel of your pictures,
+   or your book's cover.
+8. **Polaroid**, a new dynamic sleep screen: one of your pictures in a white
+   frame, with the date, battery, clock, next event and newest notification.
+   Idea by eckelhesten.
+9. Kompakt AOD and Polaroid have a
+   [**Calendar**](/features/sleep-screen#calendar) sheet: pick the calendars,
+   hide all-day events or show them only on free days, and hide event titles.
+   Declined events never show.
+10. Kompakt AOD keeps the time after a restart, before you first unlock. The
+    weather and events show the last ones it read.
 11. A sleep screen API: you can make your own sleep screen app. See the
     [API](https://github.com/gezimos/KompaktOS/blob/v1.4/vendor/kompakt/README.md#sleep-screen-sleepimagekt-sleepscreenproviderkt).
-12. Kompakt AOD keeps the time after a restart, before you first unlock. The
-    weather and events show the last ones it read.
 
 ## Reading
 
-13. **E-reader mode**: lock the phone while reading and the page stays on the
-    screen.
-14. With the [Kompakt build of KOReader](https://github.com/gezimos/KompaktKoreader/releases),
-    the volume keys turn pages while the phone is locked. It installs next to
-    KOReader and keeps your books and settings. It comes with
+12. **[E-reader mode](/features/sleep-screen#e-reader)**: lock the phone while
+    reading and the page stays on the screen.
+13. With the [Kompakt build of KOReader](https://github.com/gezimos/KompaktKoreader/releases),
+    the volume keys turn pages while the phone is locked. It comes with
     [Simple UI](https://github.com/doctorhetfield-cmd/simpleui.koplugin) by
     Doctor Hetfield, and its larger type began with
     [wanderwildwood's KOReader for the Kompakt](https://github.com/wanderwildwood/koreader-kompakt).
-15. KOReader can show the book's cover when you lock instead.
-16. A **Books** folder on the phone and memory card.
-
-## Front light
-
-17. Finer brightness control at the dim end: every step of the slider changes
-    the light, and the dim levels get more room on the slider.
-18. The auto brightness curve can be edited: Kompakt app → Display → **Auto
-    brightness curve**.
-19. Auto brightness waits 2 seconds before it changes the light, brighter or
-    darker.
-
-## E-ink
-
-20. **Force black & white** per app, for apps with faint grey text like Signal
-    or WhatsApp.
-21. No black flash when the screen turns off.
-22. **Refresh on unlock** (Kompakt app → Display) now has only two choices,
-    **From the sleep screen** and **From the lock screen**, because AOD has been
-    merged into the sleep screen.
-23. The manual refresh also cleans the status bar, notifications, the keyboard
-    and the nav bar.
-24. Your e-ink settings apply from the restart, not from the first unlock.
-    The sleep screen, the lock screen, the PIN pad and the unlock always run
-    the stock speed; your speed applies once home is on screen.
-25. Fast speeds 5 and 6 no longer leave heavy ghosting on a cold screen: they
-    slow down just enough to stay clean, and run at full speed when it is warm.
-    The Kompakt app shows the speed in use under the Fast mode speed slider.
-26. LiveDisplay is off and is gone from Settings and its search. In the
-    evening it changed the screen's colours, which showed as grey dots on white.
-27. Extra dim can no longer stay on and grey the screen.
-28. Per-app e-ink modes has two tabs: **Master** for the apps on the master mode, **Custom** for the apps you set up.
-29. **Kompakt Control**: a button in Quick Settings, beside the edit pencil,
-    opens the e-ink mode, dither pattern, invert and force black & white for
-    the app you are in. Settings moves beside the power button.
-30. In the Fast modes, two things changing at once update together, about twice
-    as often.
-31. No torn frames in the Fast modes: a moving object no longer shows its top
-    from one frame and its bottom from the next.
-32. Quick Settings edit mode and tile details open at once, with no fade.
-33. Screenshots are no longer dimmed or faded.
-34. The fingerprint prompt no longer greys the app behind it.
-35. A Recents card no longer turns grey while its menu is open.
+14. KOReader can show the book's cover when you lock instead.
+15. A **Books** folder on the phone and memory card.
 
 ## Speed
 
-36. **SpeedGuard** closes apps left open while the phone sleeps, like DuraSpeed
-    on MuditaOS.
-37. **Kompakt Switcher**: the Recents key opens your open apps, with far less
-    memory than Android's Recents. Kompakt app → Settings → **Recents** brings
-    Android's back.
-38. **Holding Recents** opens the notification shade. Kompakt app → Settings →
-    **Recents key** picks what holding it opens: notifications, quick settings
-    or the e-ink controls, and **Swap tap and hold** puts that on a tap and
-    Recents on a hold. Holding it again closes the shade. A fingerprint
-    gesture can open the e-ink controls too.
-39. Better memory handling: fewer stalls and fewer apps closed.
-40. Google Maps no longer slows the phone by restarting Android Auto in a loop.
-41. Settings opens quickly after the phone has been idle.
-42. The app splash screen is back, with a smaller icon.
-43. The Kompakt app's app lists open faster. By Jackson Goode.
-44. Quick Settings opens faster.
-45. Apps under the frame rate cap wake up less often. By Jackson Goode.
+16. **[SpeedGuard](/features/speedguard)** closes apps left open while the
+    phone sleeps, like DuraSpeed on MuditaOS.
+17. Better memory handling: fewer stalls and fewer apps closed.
+18. Google Maps no longer slows the phone by restarting Android Auto in a loop.
+19. Settings opens quickly after the phone has been idle.
+20. Quick Settings opens faster, and its edit mode and tile details open at
+    once, with no fade.
+21. The app splash screen is back, with a smaller icon.
+22. The Kompakt app's app lists open faster. By Jackson Goode.
+23. Apps under the [frame rate cap](/features/eink#frame-rate) wake up less
+    often. By Jackson Goode.
+24. Display vsync fixed, so the processor is less busy while the screen is on.
 
-## Camera
+## E-ink
 
-46. A revamped camera app, easier to use, with its settings easier to reach.
+25. **[Force black & white](/features/eink#per-app-black--white)** per app, for
+    apps with faint grey text like Signal or WhatsApp.
+26. **[Kompakt Control](/features/eink#kompakt-control)**: a button in Quick
+    Settings, beside the edit pencil, opens the e-ink mode, dither pattern,
+    invert and force black & white for the app you are in. Settings moves
+    beside the power button.
+27. [Per-app e-ink modes](/features/eink#per-app-modes) has two tabs:
+    **Master** for the apps on the master mode, **Custom** for the apps you set
+    up.
+28. **[Refresh on unlock](/features/eink#clearing-ghosting)** (Kompakt app →
+    Display) now has only two choices, **From the sleep screen** and **From the
+    lock screen**, because AOD has been merged into the sleep screen.
+29. The manual refresh also cleans the status bar, notifications, the keyboard
+    and the nav bar.
+30. Your e-ink settings apply from the restart, not from the first unlock.
+    The sleep screen, the lock screen, the PIN pad and the unlock always run
+    the stock speed; your speed applies once home is on screen.
+31. [Fast speeds](/features/eink#fast-mode-speed) 5 and 6 no longer leave heavy
+    ghosting on a cold screen: they slow down just enough to stay clean, and
+    run at full speed when it is warm. The Kompakt app shows the speed in use
+    under the Fast mode speed slider.
+32. In the Fast modes, two things changing at once update together, about twice
+    as often.
+33. No torn frames in the Fast modes: a moving object no longer shows its top
+    from one frame and its bottom from the next.
+34. No black flash when the screen turns off.
+35. LiveDisplay is off and is gone from Settings and its search. In the
+    evening it changed the screen's colours, which showed as grey dots on white.
+36. Extra dim can no longer stay on and grey the screen.
+37. Screenshots are no longer dimmed or faded.
+38. The fingerprint prompt no longer greys the app behind it.
+
+## Front light
+
+39. Finer [brightness](/features/front-light#setting-the-light) control at the
+    dim end: every step of the slider changes the light, and the dim levels get
+    more room on the slider.
+40. The [auto brightness curve](/features/front-light#auto-brightness-curve) can
+    be edited: Kompakt app → Display → **Auto brightness curve**.
+41. Auto brightness waits 2 seconds before it changes the light, brighter or
+    darker.
+
+## Sound
+
+42. **No speaker hiss**: turn off **Volume booster** in Kompakt app →
+    Settings. Volume booster is on by default: it keeps the speaker as loud as
+    in 1.3, with a faint hiss while a sound plays. Off, the speaker is quieter
+    and has no hiss.
+
+## Emoji
+
+43. Black and white emoji updated to the latest Noto Emoji, with the newest
+    emoji such as 🪾.
+
+## Calls and network
+
+44. Calls over 4G work again for phones that had installed Floss IMS by mistake.
+45. The SIM connects before you unlock, so signal shows on the lock screen.
+46. Switching Offline+ off at the lock screen brings the signal back at once.
+47. Less battery used while there is no signal, at boot or with Offline+ on.
+48. The incoming call screen is no longer black.
+49. A call or alarm replaces the lock screen at once.
 
 ## Settings
 
-47. A cleaner search bar in Settings, with a visible cursor.
-48. The Internet and Bluetooth panels' buttons are always on screen.
-49. **Security & privacy** is in black and white.
 50. The Kompakt app has a row on the Settings home page.
-51. **Switch SIM 2 mode** opens as a dialog over Settings, with no blank page
+51. A cleaner search bar in Settings, with a visible cursor.
+52. The Internet and Bluetooth panels' buttons are always on screen.
+53. **Security & privacy** is in black and white.
+54. **Switch SIM 2 mode** opens as a dialog over Settings, with no blank page
     behind it.
-52. Quick pulldown set to **Left** (Settings → System → Status bar) opens
+55. Quick pulldown set to **Left** (Settings → System → Status bar) opens
     Quick Settings from the left half of the screen and notifications from
     the right.
 
+## Camera
+
+56. A revamped [camera app](/features/hardware/camera), easier to use, with its
+    settings easier to reach.
+
 ## Also fixed
 
-53. Stronger vibration for fingerprint unlock and rejection, and for the PIN
+57. Stronger vibration for fingerprint unlock and rejection, and for the PIN
     pad.
-54. A broken fingerprint sensor no longer restarts or slows the phone.
-55. The eSIM manager and the Kompakt app no longer freeze.
-56. The Phh settings app no longer crashes with some Bluetooth devices.
-57. Restoring a backup no longer makes every Quick Settings tile large.
-58. Less battery used by Wi-Fi logging.
-59. The lock screen is no longer white in dark mode after updating from an old
+58. A broken fingerprint sensor no longer restarts or slows the phone.
+59. The eSIM manager and the Kompakt app no longer freeze.
+60. The Kompakt app stays upright with auto-rotate on.
+61. The Phh settings app no longer crashes with some Bluetooth devices.
+62. Restoring a backup no longer makes every Quick Settings tile large.
+63. Less battery used by Wi-Fi logging.
+64. The lock screen is no longer white in dark mode after updating from an old
     build.
-60. MuditaOS apps you install yourself no longer crash.
-61. Katapult and inkOS get their permissions without a trip to Settings.
-62. Setup screen titles fit the screen.
-63. A notification no longer sticks over the screen when you pull the shade
+65. MuditaOS apps you install yourself no longer crash.
+66. Katapult and inkOS get their permissions without a trip to Settings.
+67. Setup screen titles fit the screen.
+68. A notification no longer sticks over the screen when you pull the shade
     as it pops up.
-64. With a VPN or a certificate installed, the lock screen no longer restarts
+69. With a VPN or a certificate installed, the lock screen no longer restarts
     in a loop when an accessibility app (inkOS, Katapult) is on.
-65. The Kompakt app stays upright with auto-rotate on.
-66. Fewer needless errors and readings in the logs, so they keep what matters
+70. Fewer needless errors and readings in the logs, so they keep what matters
     for longer.
-67. Display vsync fixed, so the processor is less busy while the screen is
-    on.
-68. Android security patch of December 2026.
-69. Black and white emoji updated to the latest Noto Emoji, with the newest
-    emoji such as 🪾.
