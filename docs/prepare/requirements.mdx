@@ -5,22 +5,20 @@ title: Requirements
 
 # Requirements
 
-:::warning[Phones that arrived with MuditaOS 2.0.0]
-
-If your Kompakt came with MuditaOS 2.0.0, wait for KompaktOS 1.4, which will
-be released within December 2026.
-
-:::
-
 - **A computer with adb and fastboot:** see
   [Install ADB](/prepare/unlocking#1-install-adb).
 - **An unlocked bootloader:** see [Unlocking](/prepare/unlocking).
 - **Your data saved:** installing erases the phone, so copy off your photos,
   contacts and files first.
-- **MuditaOS 1.6.1:** update MuditaOS to 1.6.1 before installing.
-- **Your modem version, checked on MuditaOS 1.6.1:**
+- **MuditaOS 1.6.1 or newer:** if your phone has older firmware, update it to
+  MuditaOS-K 1.6.1.
+  - Phones that came with MuditaOS 2.0.0 can install KompaktOS 1.4 as they
+    are. It has been tested on one.
+  - A [backup with mtkclient](/prepare/mtkclient) is still recommended.
+- **Your modem version:** check it on MuditaOS 1.6.1 or newer, as older
+  versions can show the wrong one.
   - With adb: `adb shell getprop gsm.version.baseband`
-  - Or in Settings, under About phone: Baseband version.
+  - Or in Settings → About phone → **Baseband version**.
   - `V236.P8` is a Global phone, `V236.P6` a North American one. See
     [Editions](/install/editions#global-and-north-american-phones).
 - **The files for your phone and edition:** see
@@ -31,8 +29,8 @@ with KompaktOS.**
 
 :::tip[Strongly recommended: a backup with mtkclient]
 
-Not needed to install. You can always go back to MuditaOS without one by
-following [Going back](/install/going-back).
+A backup is not needed to install, as you can always go back to MuditaOS by
+following [Going back](/install/going-back), but it is still recommended.
 
 **Why back up:**
 
